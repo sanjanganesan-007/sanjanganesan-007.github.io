@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sanjan Ganesan | Projects</title>
+  <meta name="description" content="Sanjan Ganesan: projects in quantitative finance, statistical modelling and machine learning with uncertainty, all in Python.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231f4e79'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='white' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav wrap">
+      <a class="brand" href="#top">Sanjan Ganesan</a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap">
+      <h1>Sanjan Ganesan</h1>
+      <p class="tagline">Quantitative finance, statistical modelling and machine learning, in Python.</p>
+      <!-- TODO: add your degree and university, e.g.
+      <p class="sub">B.E. Computer Science, Your University (2023 to 2027)</p> -->
+      <p class="lead">I build models end to end: from raw market or public data, through calibration and simulation, to honest out-of-sample evaluation. My projects cover pairs trading and yield strategies, futures hedging, regression with calibrated uncertainty, and epidemic modelling.</p>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See projects</a>
+        <a class="btn" href="https://github.com/sanjanganesan-007" target="_blank" rel="noopener">GitHub</a>
+        <!-- TODO: add your resume (put the PDF at assets/resume.pdf), then uncomment:
+        <a class="btn" href="assets/resume.pdf" target="_blank" rel="noopener">Resume (PDF)</a> -->
+      </div>
+    </section>
+
+    <section id="about" class="section wrap">
+      <h2>About</h2>
+      <div class="about">
+        <p>I like problems where the maths has to survive contact with real data. That means stating a model clearly, checking it numerically, testing it on data it has not seen, and saying plainly when a simpler approach does just as well.</p>
+        <p>Three of the four projects below are university group projects and one is my own. Each card says which, what my part was, and links to the repository, where the full team and their contributions are listed.</p>
+        <!-- TODO (optional): one or two sentences on what you are looking for, e.g.
+        <p>I'm looking for internships in data science, quantitative research or software engineering from Summer 2027.</p> -->
+      </div>
+    </section>
+
+    <section id="projects" class="section wrap">
+      <h2>Projects</h2>
+
+      <article class="card">
+        <a class="card-img" href="https://github.com/sanjanganesan-007/ou-cir-mean-reversion-trading" target="_blank" rel="noopener">
+          <img src="assets/img/ou-pairs.jpg" alt="GOOGL/GOOG spread z-score with entry bands, and the pairs strategy equity curve against buy and hold" loading="lazy" width="1285" height="440">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3>Mean-reversion trading with Ornstein–Uhlenbeck and CIR processes</h3>
+            <span class="badge">Group project · 5 people</span>
+          </div>
+          <p>Pairs trading on GOOGL/GOOG and AAPL/TSLA driven by a calibrated Ornstein–Uhlenbeck spread model, plus a Cox–Ingersoll–Ross model of the 10-year Treasury yield that rotates bond duration between IEF and SHY. Walk-forward backtests on real data with transaction costs, borrow fees and a one-day execution lag.</p>
+          <p class="mine"><strong>My part:</strong> the trading strategies, the backtesting engine and performance metrics, and integrating the team's data, calibration and model code into one pipeline.</p>
+          <ul class="results">
+            <li>GOOGL/GOOG pairs: Sharpe 0.83, volatility 1.5% vs 29% for holding GOOGL, max drawdown −1.4%, 16 of 18 trades profitable (2023–24 out of sample).</li>
+            <li>CIR duration timing beat passive IEF on risk-adjusted return (Sharpe 0.25 vs 0.17) with a shallower drawdown.</li>
+            <li>Cost sensitivity: the GOOGL/GOOG edge disappears at about 9.5 bps one-way costs.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>pandas</li><li>statsmodels</li><li>SciPy</li><li>Stochastic calculus</li><li>Backtesting</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/sanjanganesan-007/ou-cir-mean-reversion-trading" target="_blank" rel="noopener">Code on GitHub →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-img" href="https://github.com/sanjanganesan-007/nifty50-dynamic-hedging" target="_blank" rel="noopener">
+          <img src="assets/img/nifty-hedge.jpg" alt="Static, rolling OLS and DCC-GARCH hedge ratios for Nifty 50 futures, 2023 to 2025" loading="lazy" width="1000" height="400">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3>Hedging Nifty 50 spot with index futures</h3>
+            <span class="badge">Solo project</span>
+          </div>
+          <p>Compares five ways of setting the hedge ratio for a Nifty 50 spot position hedged with near-month futures: naive one-for-one, static OLS, rolling 60- and 120-day OLS, and DCC-GARCH(1,1). Three years of NSE data, estimated on 2023–24 and tested on 2025, with every hedge ratio built only from information available the day before.</p>
+          <p class="mine"><strong>My part:</strong> all of it. I built the dataset with roll-adjusted futures returns, implemented the five hedge-ratio methods including the GARCH and DCC estimation, ran the out-of-sample comparison, and wrote the notebook, script and Excel report.</p>
+          <ul class="results">
+            <li>All five hedges remove about 98% of spot-return variance.</li>
+            <li>The complex estimators do not help: rolling 120-day OLS edges ahead (98.01%) and DCC-GARCH comes last (97.64%), because spot and futures move almost one-for-one.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>pandas</li><li>SciPy</li><li>GARCH / DCC</li><li>Risk management</li><li>Excel export</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/sanjanganesan-007/nifty50-dynamic-hedging" target="_blank" rel="noopener">Code on GitHub →</a>
+            <a href="https://colab.research.google.com/github/sanjanganesan-007/nifty50-dynamic-hedging/blob/main/DRM_Project.ipynb" target="_blank" rel="noopener">Run in Colab →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-img" href="https://github.com/sanjanganesan-007/predictive-uncertainty-regression" target="_blank" rel="noopener">
+          <img src="assets/img/uncertainty.jpg" alt="Monte Carlo decomposition of error into noise, bias and estimation variance, compared with each model's reported uncertainty" loading="lazy" width="1400" height="434">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3>Regression with predictive uncertainty: where can you trust it?</h3>
+            <span class="badge">Group project · 6 people</span>
+          </div>
+          <p>Least squares, Bayesian linear regression, a mean–variance neural network and a deep ensemble, implemented from scratch and evaluated region by region (dense, sparse, unobserved gap, extrapolation) and under covariate shift on real medical data.</p>
+          <p class="mine"><strong>My part:</strong> the failure analysis. I built cases where models report narrow but wrong intervals, and a Monte Carlo decomposition of error into noise, approximation bias, estimation bias and limited-data variance, compared against what each model reports.</p>
+          <ul class="results">
+            <li>A linear Bayesian model fitted to 2,000 points gives 95% bands that contain the true function at only 4.6% of inputs: plenty of data, wrong model class.</li>
+            <li>A 5-member deep ensemble underestimates the true sampling variance by one to two orders of magnitude where data are sparse.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>NumPy</li><li>PyTorch</li><li>scikit-learn</li><li>Bayesian inference</li><li>Uncertainty quantification</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/sanjanganesan-007/predictive-uncertainty-regression" target="_blank" rel="noopener">Code on GitHub →</a>
+            <a href="https://github.com/sanjanganesan-007/predictive-uncertainty-regression/blob/main/report/report.pdf" target="_blank" rel="noopener">Report (PDF) →</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="card">
+        <a class="card-img" href="https://github.com/sanjanganesan-007/seirvs-vaccination-epidemic-model" target="_blank" rel="noopener">
+          <img src="assets/img/seirvs.jpg" alt="Fit of India's 2021 Delta wave and held-out six-week forecast comparison" loading="lazy" width="1400" height="458">
+        </a>
+        <div class="card-body">
+          <div class="card-head">
+            <h3>Vaccination, waning immunity and India's Delta wave</h3>
+            <span class="badge">Group project · 5 people</span>
+          </div>
+          <p>A five-compartment SEIRVS epidemic model with a leaky vaccine, waning protection and reinfection. The team derived corrected elimination thresholds and stability results, verified them numerically, and fitted a time-varying transmission rate to India's 2021 Delta wave with penalised least squares and a physics-informed neural network.</p>
+          <p class="mine"><strong>My part:</strong> local and global sensitivity analysis (Latin hypercube sampling with PRCC), the numerical simulations and solver convergence checks, the India data pipeline from Our World in Data, and the least-squares fit of β(t).</p>
+          <ul class="results">
+            <li>Six held-out weeks: least squares 8.5% and the PINN 6.8% relative error, against 19–34% for constant-β, exponential and no-waning baselines.</li>
+            <li>With a 67%-effective vaccine, coverage needed for elimination rises from 64% to 96% for the ancestral strain; Delta cannot be eliminated by this vaccine alone.</li>
+          </ul>
+          <ul class="tags">
+            <li>Python</li><li>SciPy</li><li>SymPy</li><li>PyTorch</li><li>ODE modelling</li><li>Sensitivity analysis</li>
+          </ul>
+          <div class="links">
+            <a href="https://github.com/sanjanganesan-007/seirvs-vaccination-epidemic-model" target="_blank" rel="noopener">Code on GitHub →</a>
+            <a href="https://github.com/sanjanganesan-007/seirvs-vaccination-epidemic-model/blob/main/report/main.pdf" target="_blank" rel="noopener">Report (PDF) →</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="skills" class="section wrap">
+      <h2>Skills</h2>
+      <p class="muted">Tools and methods used across the projects above.</p>
+      <div class="skills">
+        <div>
+          <h3>Languages and libraries</h3>
+          <ul class="tags">
+            <li>Python</li><li>NumPy</li><li>pandas</li><li>SciPy</li><li>statsmodels</li><li>scikit-learn</li><li>PyTorch</li><li>SymPy</li><li>Matplotlib</li><li>SQLite</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Methods</h3>
+          <ul class="tags">
+            <li>Stochastic differential equations</li><li>Time-series econometrics</li><li>Backtesting</li><li>Bayesian regression</li><li>Uncertainty quantification</li><li>Monte Carlo simulation</li><li>ODE modelling</li><li>Sensitivity analysis</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Tooling</h3>
+          <ul class="tags">
+            <li>Git and GitHub</li><li>Jupyter</li><li>Google Colab</li><li>LaTeX</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section wrap">
+      <h2>Contact</h2>
+      <p>The best way to reach me or see more of my work is on GitHub.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/sanjanganesan-007" target="_blank" rel="noopener">github.com/sanjanganesan-007</a>
+        <!-- TODO: add LinkedIn, then uncomment:
+        <a class="btn" href="https://www.linkedin.com/in/YOUR-HANDLE" target="_blank" rel="noopener">LinkedIn</a> -->
+        <!-- TODO (optional): add an email you are happy to publish, then uncomment:
+        <a class="btn" href="mailto:you@example.com">Email</a> -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer wrap">
+    <p>© 2026 Sanjan Ganesan</p>
+  </footer>
+</body>
+</html>
