@@ -162,7 +162,7 @@
           <p>A retrieval-augmented generation (RAG) system for code. It splits a repository into functions and classes with tree-sitter, finds the relevant ones with keyword and embedding search combined, and has an LLM write an answer that cites exact files and lines. Citations to code the model was never shown are flagged.</p>
           <p class="mine"><strong>My part:</strong> a solo project built with AI coding assistance. I set the scope and requirements, chose my own regression project as the test repository, moved it to a free model tier, and ran and debugged it on my machine.</p>
           <ul class="results">
-            <li>Engineering: a pipeline of small modules behind both a command line and a Streamlit web page, with 30 automated tests that need no network or API key.</li>
+            <li>Engineering: a pipeline of small modules behind both a command line and a Streamlit web page, with more than 60 automated tests that need no network or API key.</li>
             <li>Embeddings are cached on disk by a hash of their content, so an unchanged repository is not embedded again. Gemini and Claude are interchangeable behind one function signature.</li>
             <li>Gemini answers are streamed, and timeouts, dropped connections and missing keys become clear messages instead of crashes.</li>
             <li>Hybrid search puts the right code in the top 5 for 11 of 14 test questions, against 10 for embeddings alone and 9 for keywords alone.</li>
@@ -172,6 +172,7 @@
             <li>Python</li><li>RAG</li><li>tree-sitter</li><li>BM25</li><li>Embeddings</li><li>Gemini API</li><li>Streamlit</li><li>pytest</li>
           </ul>
           <div class="links">
+            <a href="https://repochatsanjan.streamlit.app/" target="_blank" rel="noopener">Live demo →</a>
             <a href="https://github.com/sanjanganesan-007/RepoChat" target="_blank" rel="noopener">Code on GitHub →</a>
           </div>
         </div>
